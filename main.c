@@ -4,7 +4,6 @@
 #include "resource.h"
 #include "scheduler.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 void clear_input_buffer() {
   int c;
@@ -22,7 +21,8 @@ void handle_scheduler() {
   }
 
   if (!tasks_available) {
-    printf(RED "No tasks available to schedule! Please create tasks first.\n" RST);
+    printf(RED
+           "No tasks available to schedule! Please create tasks first.\n" RST);
     return;
   }
 

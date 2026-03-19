@@ -74,41 +74,26 @@ int request_resources(int p_index, int req_amb, int req_fire, int req_pol) {
     max_claim[p_index][2] = req_pol;
   }
 
-  // Check if request exceeds available
+  int fully_met = 1;
   for (int i = 0; i < NUM_RESOURCES; i++) {
-    if (request[i] > available[i]) {
-      sprintf(log_msg,
-              "Deadlock Avoidance: PID %d resource request denied (Not enough "
-              "resources available).",
-              process_table[p_index].id);
-      log_event(log_msg);
-      return 0; // Wait
+    int grant = request[i] <= available[i] ? request[i] : available[i];
+    available[i] -= grant;
+    allocation[p_index][i] += grant;
+    if (allocation[p_index][i] < max_claim[p_index][i]) {
+      fully_met = 0;
     }
   }
 
-  // Pretend to allocate
-  for (int i = 0; i < NUM_RESOURCES; i++) {
-    available[i] -= request[i];
-    allocation[p_index][i] += request[i];
-  }
-
-  if (is_safe()) {
-    sprintf(log_msg, "Deadlock Avoidance: PID %d resource request GRANTED.",
-            process_table[p_index].id);
+  if (fully_met) {
+    process_table[p_index].state = READY;
+    sprintf(log_msg, "PID %d resources fully GRANTED. State is READY.", process_table[p_index].id);
     log_event(log_msg);
-    return 1; // Success
+    return 1;
   } else {
-    // Rollback
-    for (int i = 0; i < NUM_RESOURCES; i++) {
-      available[i] += request[i];
-      allocation[p_index][i] -= request[i];
-    }
-    sprintf(log_msg,
-            "Deadlock Avoidance: PID %d request denied (Banker's Algorithm: "
-            "Unsafe State Detected).",
-            process_table[p_index].id);
+    process_table[p_index].state = WAITING;
+    sprintf(log_msg, "PID %d partially GRANTED resources (WAITING for more).", process_table[p_index].id);
     log_event(log_msg);
-    return 0; // Blocked
+    return 0; // Means they are blocked
   }
 }
 
@@ -121,6 +106,29 @@ void release_resources(int p_index, int rel_amb, int rel_fire, int rel_pol) {
   }
   sprintf(log_msg, "PID %d released resources.", process_table[p_index].id);
   log_event(log_msg);
+
+  // Auto-allocate to waiting tasks
+  for (int i = 0; i < process_count; i++) {
+    if (process_table[i].state == WAITING) {
+      int fully_met = 1;
+      for (int j = 0; j < NUM_RESOURCES; j++) {
+        int need = max_claim[i][j] - allocation[i][j];
+        if (need > 0) {
+          int grant = need <= available[j] ? need : available[j];
+          available[j] -= grant;
+          allocation[i][j] += grant;
+          if (allocation[i][j] < max_claim[i][j]) {
+            fully_met = 0;
+          }
+        }
+      }
+      if (fully_met) {
+        process_table[i].state = READY;
+        sprintf(log_msg, "PID %d acquired remaining resources. State now READY.", process_table[i].id);
+        log_event(log_msg);
+      }
+    }
+  }
 }
 
 void display_resources() {

@@ -39,7 +39,7 @@ void schedule_fcfs() {
     int current_time = 0;
 
     for (int i = 0; i < process_count; i++) {
-        if (process_table[i].state == NEW || process_table[i].state == READY || process_table[i].state == WAITING) {
+        if (process_table[i].state == NEW || process_table[i].state == READY) {
             process_table[i].state = RUNNING;
             printf("Process PID %d is RUNNING (Burst: %d)...\n", process_table[i].id, process_table[i].burst_time);
             
@@ -70,7 +70,7 @@ void schedule_priority() {
     
     // Count how many processes need scheduling
     for(int i = 0; i< process_count; i++) {
-         if (process_table[i].state == NEW || process_table[i].state == READY || process_table[i].state == WAITING) {
+         if (process_table[i].state == NEW || process_table[i].state == READY) {
              to_schedule++;
          }
     }
@@ -81,7 +81,7 @@ void schedule_priority() {
 
         // Find the eligible process with the highest priority
         for (int i = 0; i < process_count; i++) {
-            if ((process_table[i].state == NEW || process_table[i].state == READY || process_table[i].state == WAITING) ) {
+            if (process_table[i].state == NEW || process_table[i].state == READY) {
                 if (process_table[i].priority < highest_priority) {
                     highest_priority = process_table[i].priority;
                     highest_priority_idx = i;
