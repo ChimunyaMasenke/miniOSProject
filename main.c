@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "logger.h"
 #include "memory.h"
 #include "process.h"
@@ -16,51 +17,82 @@ int main() {
   
   log_event("Mini-OS started. Subsystems initialized.");
 
-  printf("--- Spawning Processes ---\n");
-  // priority, burst_time, memory_req, amb_req, fire_req, pol_req
-  // Note: priority 1 is highest, 5 is lowest
-  int p1 = create_process(1, 10, 100, 1, 1, 1);
-  int p2 = create_process(3,  5, 200, 0, 1, 0);
-  int p3 = create_process(5, 15,  50, 0, 0, 0);
-  int p4 = create_process(2, 20, 300, 2, 0, 1);
+  int num_tasks = 0;
+  printf("Enter number of emergency tasks to simulate: ");
+  if (scanf("%d", &num_tasks) != 1 || num_tasks <= 0) {
+      printf("Invalid number of tasks.\n");
+      return 1;
+  }
+
+  int *pids = (int*)malloc(num_tasks * sizeof(int));
+  if (!pids) {
+      printf("Memory allocation failed.\n");
+      return 1;
+  }
+
+  for (int i = 0; i < num_tasks; i++) {
+      int priority, burst, mem, amb = 0, fire = 0, pol = 0;
+      int resource_type, qty;
+      printf("\n--- Emergency Task %d ---\n", i + 1);
+      printf("Enter priority (1=Highest, 5=Lowest): ");
+      scanf("%d", &priority);
+      printf("Enter burst time: ");
+      scanf("%d", &burst);
+      printf("Enter memory required (MB): ");
+      scanf("%d", &mem);
+      
+      printf("Select resource type (1=Ambulance, 2=Fire Truck, 3=Police Car): ");
+      scanf("%d", &resource_type);
+      printf("Enter number of vehicles required: ");
+      scanf("%d", &qty);
+      
+      if (resource_type == 1) amb = qty;
+      else if (resource_type == 2) fire = qty;
+      else if (resource_type == 3) pol = qty;
+
+      pids[i] = create_process(priority, burst, mem, amb, fire, pol);
+  }
   
-  log_event("Simulation processes created.");
+  log_event("Simulation processes created from user input.");
 
   display_process_table();
 
   printf("\n--- Allocating Memory ---\n");
-  allocate_memory(p1, process_table[0].memory_required);
-  allocate_memory(p2, process_table[1].memory_required);
-  allocate_memory(p3, process_table[2].memory_required);
-  allocate_memory(p4, process_table[3].memory_required);
+  for (int i = 0; i < num_tasks; i++) {
+      allocate_memory(pids[i], process_table[i].memory_required);
+  }
   
   display_memory_status();
 
   printf("\n--- Requesting Resources ---\n");
-  // For requests, we pass the process table index (0, 1, 2, 3) 
-  request_resources(0, process_table[0].ambulance_req, process_table[0].fire_truck_req, process_table[0].police_req);
-  request_resources(1, process_table[1].ambulance_req, process_table[1].fire_truck_req, process_table[1].police_req);
-  request_resources(2, process_table[2].ambulance_req, process_table[2].fire_truck_req, process_table[2].police_req);
-  request_resources(3, process_table[3].ambulance_req, process_table[3].fire_truck_req, process_table[3].police_req);
+  // For requests, we pass the process table index (which is i)
+  for (int i = 0; i < num_tasks; i++) {
+      request_resources(i, process_table[i].ambulance_req, process_table[i].fire_truck_req, process_table[i].police_req);
+  }
 
   display_resources();
 
+  int sched_choice;
+  printf("\n--- Select Scheduling Algorithm ---\n");
+  printf("1. First Come First Serve (FCFS)\n");
+  printf("2. Priority Scheduling\n");
+  printf("Enter choice (1 or 2): ");
+  if (scanf("%d", &sched_choice) != 1) {
+      sched_choice = 2; // Default to Priority
+  }
+
   // Run the scheduler
-  schedule_priority();
+  if (sched_choice == 1) {
+      schedule_fcfs();
+  } else {
+      schedule_priority();
+  }
 
   printf("\n--- Freeing Memory and Resources ---\n");
-  // Using process index for resources and pid for memory
-  release_resources(0, process_table[0].ambulance_req, process_table[0].fire_truck_req, process_table[0].police_req);
-  free_memory(p1);
-  
-  release_resources(1, process_table[1].ambulance_req, process_table[1].fire_truck_req, process_table[1].police_req);
-  free_memory(p2);
-  
-  release_resources(2, process_table[2].ambulance_req, process_table[2].fire_truck_req, process_table[2].police_req);
-  free_memory(p3);
-  
-  release_resources(3, process_table[3].ambulance_req, process_table[3].fire_truck_req, process_table[3].police_req);
-  free_memory(p4);
+  for (int i = 0; i < num_tasks; i++) {
+      release_resources(i, process_table[i].ambulance_req, process_table[i].fire_truck_req, process_table[i].police_req);
+      free_memory(pids[i]);
+  }
 
   display_memory_status();
   display_resources();
@@ -68,6 +100,7 @@ int main() {
   // Show final logs
   display_logs();
 
+  free(pids);
   printf("--- Mini-OS Shutdown ---\n");
   return 0;
 }

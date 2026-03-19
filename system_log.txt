@@ -1,21 +1,17 @@
 --- SERC Mini-OS System Log ---
-[17:54:39] Mini-OS started. Subsystems initialized.
-[17:54:39] Simulation processes created.
-[17:54:39] Memory allocated: 100 MB to PID 1 at addr 0
-[17:54:39] Memory allocated: 200 MB to PID 2 at addr 100
-[17:54:39] Memory allocated: 50 MB to PID 3 at addr 300
-[17:54:39] Memory allocated: 300 MB to PID 4 at addr 350
-[17:54:39] Deadlock Avoidance: PID 1 resource request GRANTED.
-[17:54:39] Deadlock Avoidance: PID 2 resource request GRANTED.
-[17:54:39] Deadlock Avoidance: PID 3 resource request GRANTED.
-[17:54:39] Deadlock Avoidance: PID 4 resource request GRANTED.
-[17:54:39] Started Priority Scheduling.
-[17:54:39] Metrics: Avg WT=18.75, Avg TT=31.25
-[17:54:39] PID 1 released resources.
-[17:54:39] Memory freed for PID 1 (100 MB)
-[17:54:39] PID 2 released resources.
-[17:54:39] Memory freed for PID 2 (200 MB)
-[17:54:39] PID 3 released resources.
-[17:54:39] Memory freed for PID 3 (50 MB)
-[17:54:39] PID 4 released resources.
-[17:54:39] Memory freed for PID 4 (300 MB)
+[18:18:39] Mini-OS started. Subsystems initialized.
+[18:19:54] Simulation processes created from user input.
+[18:19:54] Memory allocated: 50 MB to PID 1 at addr 0
+[18:19:54] Memory allocated: 54 MB to PID 2 at addr 50
+[18:19:54] Memory allocated: 59 MB to PID 3 at addr 104
+[18:19:54] Deadlock Avoidance: PID 1 resource request GRANTED.
+[18:19:54] Deadlock Avoidance: PID 2 resource request GRANTED.
+[18:19:54] Deadlock Avoidance: PID 3 resource request GRANTED.
+[18:20:00] Started Priority Scheduling.
+[18:20:00] Metrics: Avg WT=33.00, Avg TT=66.00
+[18:20:00] PID 1 released resources.
+[18:20:00] Memory freed for PID 1 (50 MB)
+[18:20:00] PID 2 released resources.
+[18:20:00] Memory freed for PID 2 (54 MB)
+[18:20:00] PID 3 released resources.
+[18:20:00] Memory freed for PID 3 (59 MB)
