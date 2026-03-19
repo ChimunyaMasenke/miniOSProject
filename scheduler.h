@@ -8,6 +8,8 @@ extern "C" {
 void schedule_fcfs();
 void schedule_priority();
 
+extern void (*state_change_callback)(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -5,6 +5,19 @@
 extern PCB process_table[MAX_PROCESSES];
 extern int process_count;
 
+#include <unistd.h>
+
+void (*state_change_callback)(void) = NULL;
+
+void simulate_delay() {
+    usleep(500000); // 0.5s delay
+    if (state_change_callback) {
+        state_change_callback();
+    } else {
+        fflush(stdout);
+    }
+}
+
 // Helper to calculate turnaround and waiting times
 void calculate_metrics() {
     float total_wait = 0, total_turnaround = 0;
@@ -41,6 +54,7 @@ void schedule_fcfs() {
     for (int i = 0; i < process_count; i++) {
         if (process_table[i].state == NEW || process_table[i].state == READY) {
             process_table[i].state = RUNNING;
+            simulate_delay();
             printf("Process PID %d is RUNNING (Burst: %d)...\n", process_table[i].id, process_table[i].burst_time);
             
             // Wait time is how long it took before starting
@@ -51,8 +65,10 @@ void schedule_fcfs() {
             process_table[i].remaining_time = 0;
             process_table[i].turnaround_time = process_table[i].waiting_time + process_table[i].burst_time;
             
+            simulate_delay();
             process_table[i].state = TERMINATED;
             printf("Process PID %d TERMINATED.\n", process_table[i].id);
+            simulate_delay();
         }
     }
     
@@ -92,6 +108,7 @@ void schedule_priority() {
         if (highest_priority_idx != -1) {
             int i = highest_priority_idx;
             process_table[i].state = RUNNING;
+            simulate_delay();
             printf("Process PID %d is RUNNING (Priority: %d, Burst: %d)...\n", process_table[i].id, process_table[i].priority, process_table[i].burst_time);
             
             process_table[i].waiting_time = current_time;
@@ -99,8 +116,10 @@ void schedule_priority() {
             process_table[i].remaining_time = 0;
             process_table[i].turnaround_time = process_table[i].waiting_time + process_table[i].burst_time;
             
+            simulate_delay();
             process_table[i].state = TERMINATED;
             printf("Process PID %d TERMINATED.\n", process_table[i].id);
+            simulate_delay();
             completed++;
         } else {
             // CPU Idle (Should not happen in this simple non-arrival simulation)

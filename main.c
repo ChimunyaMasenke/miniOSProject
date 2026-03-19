@@ -1,9 +1,9 @@
+#include "file_manager.h"
 #include "logger.h"
 #include "memory.h"
 #include "process.h"
 #include "resource.h"
 #include "scheduler.h"
-#include "file_manager.h"
 #include <stdio.h>
 
 void clear_input_buffer() {
@@ -83,7 +83,8 @@ int main() {
     printf("3. View System Log\n");
     printf("4. Run Scheduler\n");
     printf("5. File Management\n");
-    printf("6. Exit\n");
+    printf("6. Manage Processes (Suspend/Terminate)\n");
+    printf("0. Exit\n");
     printf("Enter your choice: ");
 
     if (scanf("%d", &choice) != 1) {
@@ -193,7 +194,7 @@ int main() {
           clear_input_buffer();
           continue;
         }
-        
+
         if (fm_choice == 1) {
           char name[64];
           int size;
@@ -202,15 +203,19 @@ int main() {
           printf("Enter file size (MB): ");
           scanf("%d", &size);
           int res = create_file(name, size);
-          if (res == 0) printf("File created successfully.\n");
-          else printf(RED "Failed to create file (Error %d).\n" RST, res);
+          if (res == 0)
+            printf(GRN "File created successfully.\n" RST);
+          else
+            printf(RED "Failed to create file (Error %d).\n" RST, res);
         } else if (fm_choice == 2) {
           char name[64];
           printf("Enter file name to delete: ");
           scanf("%63s", name);
           int res = delete_file(name);
-          if (res == 0) printf("File deleted successfully.\n");
-          else printf(RED "Failed to delete file.\n" RST);
+          if (res == 0)
+            printf(GRN "File deleted successfully.\n" RST);
+          else
+            printf(RED "Failed to delete file.\n" RST);
         } else if (fm_choice == 3) {
           list_files();
         } else if (fm_choice == 4) {
@@ -221,7 +226,48 @@ int main() {
       }
       break;
     }
-    case 6:
+    case 6: {
+      int mp_choice;
+      while (1) {
+        printf("\n--- Manage Processes ---\n");
+        printf("1. Suspend Process\n");
+        printf("2. Terminate Process\n");
+        printf("3. Back to Main Menu\n");
+        printf("Enter choice: ");
+        if (scanf("%d", &mp_choice) != 1) {
+          clear_input_buffer();
+          continue;
+        }
+
+        if (mp_choice == 1) {
+          int pid;
+          printf("Enter PID to suspend: ");
+          if (scanf("%d", &pid) == 1) {
+            suspend_process(pid);
+            printf(GRN "Process %d suspended succesfully!" RST, pid);
+            log_event("Process suspended via CLI");
+          } else {
+            clear_input_buffer();
+          }
+        } else if (mp_choice == 2) {
+          int pid;
+          printf("Enter PID to terminate: ");
+          if (scanf("%d", &pid) == 1) {
+            terminate_process(pid);
+            printf(GRN "Process %d suspended succesfully!" RST, pid);
+            log_event("Process terminated via CLI");
+          } else {
+            clear_input_buffer();
+          }
+        } else if (mp_choice == 3) {
+          break;
+        } else {
+          printf(RED "Invalid choice.\n" RST);
+        }
+      }
+      break;
+    }
+    case 0:
       printf("--- Emergency Response Centre Shutdown ---\n");
       return 0;
     default:

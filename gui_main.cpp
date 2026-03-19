@@ -139,6 +139,22 @@ void cb_run_scheduler_priority(Fl_Widget*, void*) {
     run_scheduler_cleanup();
 }
 
+void cb_suspend_task(Fl_Widget*, void*) {
+    const char* val = fl_input("Enter PID to suspend:", "1");
+    if (!val) return;
+    int pid = atoi(val);
+    suspend_process(pid);
+    update_ui();
+}
+
+void cb_terminate_task(Fl_Widget*, void*) {
+    const char* val = fl_input("Enter PID to terminate:", "1");
+    if (!val) return;
+    int pid = atoi(val);
+    terminate_process(pid);
+    update_ui();
+}
+
 void cb_manage_files(Fl_Widget*, void*) {
     int choice = fl_choice("File Management", "Cancel", "Create File", "Delete File");
     if (choice == 1) {
@@ -167,12 +183,19 @@ void cb_manage_files(Fl_Widget*, void*) {
     update_ui();
 }
 
+void gui_state_change_cb() {
+    update_ui();
+    Fl::check(); // redraw and process events
+}
+
 int main() {
     init_logger();
     init_memory();
     init_resources(10, 5, 10);
     init_process_table();
     init_filesystem();
+    
+    state_change_callback = gui_state_change_cb;
     
     Fl_Double_Window *win = new Fl_Double_Window(800, 600, "miniOS Emergency Response Centre");
     
@@ -203,7 +226,13 @@ int main() {
     Fl_Button *btn_file_mgr = new Fl_Button(10, 560, 150, 30, "Manage Files");
     btn_file_mgr->callback(cb_manage_files);
     
-    file_status_box = new Fl_Box(170, 560, 620, 30, "Disk: 0 / 10240 MB");
+    Fl_Button *btn_suspend = new Fl_Button(170, 560, 160, 30, "Suspend Task");
+    btn_suspend->callback(cb_suspend_task);
+    
+    Fl_Button *btn_terminate = new Fl_Button(340, 560, 160, 30, "Terminate Task");
+    btn_terminate->callback(cb_terminate_task);
+    
+    file_status_box = new Fl_Box(510, 560, 280, 30, "Disk: 0 / 10240 MB");
     file_status_box->box(FL_UP_BOX);
     
     win->end();
