@@ -1,6 +1,10 @@
 #ifndef MEMORY_H
 #define MEMORY_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -18,5 +22,9 @@ void init_memory();
 int allocate_memory(int pid, int size);
 void free_memory(int pid);
 void display_memory_status();
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // MEMORY_H

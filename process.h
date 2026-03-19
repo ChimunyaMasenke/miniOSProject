@@ -1,6 +1,10 @@
 #ifndef PROCESS_H
 #define PROCESS_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stdio.h>
 
 #define MAX_PROCESSES 100
@@ -32,5 +36,9 @@ int create_process(int priority, int burst_time, int memory_req, int amb_req,
 void display_process_table();
 void terminate_process(int pid);
 void suspend_process(int pid);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // PROCESS_H

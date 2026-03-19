@@ -3,6 +3,7 @@
 #include "process.h"
 #include "resource.h"
 #include "scheduler.h"
+#include "file_manager.h"
 #include <stdio.h>
 
 void clear_input_buffer() {
@@ -71,7 +72,7 @@ int main() {
   init_memory();
   init_resources(10, 5, 10); // max_amb, max_fire, max_pol
   init_process_table();
-
+  init_filesystem();
   log_event("Emergency Response Centre started. Subsystems initialized.");
 
   int choice;
@@ -81,7 +82,8 @@ int main() {
     printf("2. View System Status\n");
     printf("3. View System Log\n");
     printf("4. Run Scheduler\n");
-    printf("5. Exit\n");
+    printf("5. File Management\n");
+    printf("6. Exit\n");
     printf("Enter your choice: ");
 
     if (scanf("%d", &choice) != 1) {
@@ -178,7 +180,48 @@ int main() {
     case 4:
       handle_scheduler();
       break;
-    case 5:
+    case 5: {
+      int fm_choice;
+      while (1) {
+        printf("\n--- File Management ---\n");
+        printf("1. Create File\n");
+        printf("2. Delete File\n");
+        printf("3. List Files / Disk Status\n");
+        printf("4. Back to Main Menu\n");
+        printf("Enter choice: ");
+        if (scanf("%d", &fm_choice) != 1) {
+          clear_input_buffer();
+          continue;
+        }
+        
+        if (fm_choice == 1) {
+          char name[64];
+          int size;
+          printf("Enter file name: ");
+          scanf("%63s", name);
+          printf("Enter file size (MB): ");
+          scanf("%d", &size);
+          int res = create_file(name, size);
+          if (res == 0) printf("File created successfully.\n");
+          else printf(RED "Failed to create file (Error %d).\n" RST, res);
+        } else if (fm_choice == 2) {
+          char name[64];
+          printf("Enter file name to delete: ");
+          scanf("%63s", name);
+          int res = delete_file(name);
+          if (res == 0) printf("File deleted successfully.\n");
+          else printf(RED "Failed to delete file.\n" RST);
+        } else if (fm_choice == 3) {
+          list_files();
+        } else if (fm_choice == 4) {
+          break;
+        } else {
+          printf(RED "Invalid choice.\n" RST);
+        }
+      }
+      break;
+    }
+    case 6:
       printf("--- Emergency Response Centre Shutdown ---\n");
       return 0;
     default:
