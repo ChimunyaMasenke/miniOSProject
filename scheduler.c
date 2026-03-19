@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include "scheduler.h"
 #include "process.h"
 #include "logger.h"

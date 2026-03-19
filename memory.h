@@ -1,14 +1,17 @@
 #ifndef MEMORY_H
 #define MEMORY_H
 
+#include <stdio.h>
+#include <stdlib.h>
+
 #define TOTAL_MEMORY 1024 // e.g., 1024 MB
 
 typedef struct MemoryBlock {
-    int start_address;
-    int size;
-    int is_free;
-    int process_id; // -1 if free
-    struct MemoryBlock *next;
+  int start_address;
+  int size;
+  int is_free;
+  int process_id; // -1 if free
+  struct MemoryBlock *next;
 } MemoryBlock;
 
 void init_memory();

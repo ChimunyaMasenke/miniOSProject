@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include "process.h"
 
 PCB process_table[MAX_PROCESSES];
