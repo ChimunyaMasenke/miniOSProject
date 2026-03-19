@@ -11,7 +11,7 @@ extern "C" {
 #define LOG_FILE "system_log.txt"
 #define RED "\x1b[31m"
 #define RST "\x1b[0m"
-#define GRN "\033[0;32m"
+#define GRN "\x1b[32m"
 
 void init_logger();
 void log_event(const char *event);
