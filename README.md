@@ -50,7 +50,7 @@ After compiling, you will have two executables produced:
 ### 1. The CLI Application
 A fully functional terminal-based interactive menu for stepping through the OS functions:
 ```bash
-./emergency_response_centre
+./os
 ```
 
 ### 2. The GUI Application

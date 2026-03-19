@@ -3,7 +3,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -g
 OBJ = main.o process.o scheduler.o memory.o resource.o logger.o file_manager.o
-EXEC = emergency_response_centre
+EXEC = os
 
 CXX = g++
 CXXFLAGS = $(shell fltk-config --cxxflags) -Wall -Wextra -g -std=c++11
