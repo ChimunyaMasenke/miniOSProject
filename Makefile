@@ -1,9 +1,9 @@
-# Makefile for Mini-OS
+# Makefile for Emergency Response Centre
 
 CC = gcc
 CFLAGS = -Wall -Wextra -g
 OBJ = main.o process.o scheduler.o memory.o resource.o logger.o
-EXEC = minios
+EXEC = emergency_response_centre
 
 all: $(EXEC)
 

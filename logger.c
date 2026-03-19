@@ -3,7 +3,7 @@
 void init_logger() {
   FILE *file = fopen(LOG_FILE, "w");
   if (file) {
-    fprintf(file, "--- SERC Mini-OS System Log ---\n");
+    fprintf(file, "--- Emergency Response Centre System Log ---\n");
     fclose(file);
   }
 }

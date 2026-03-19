@@ -1,17 +1,9 @@
---- SERC Mini-OS System Log ---
-[18:18:39] Mini-OS started. Subsystems initialized.
-[18:19:54] Simulation processes created from user input.
-[18:19:54] Memory allocated: 50 MB to PID 1 at addr 0
-[18:19:54] Memory allocated: 54 MB to PID 2 at addr 50
-[18:19:54] Memory allocated: 59 MB to PID 3 at addr 104
-[18:19:54] Deadlock Avoidance: PID 1 resource request GRANTED.
-[18:19:54] Deadlock Avoidance: PID 2 resource request GRANTED.
-[18:19:54] Deadlock Avoidance: PID 3 resource request GRANTED.
-[18:20:00] Started Priority Scheduling.
-[18:20:00] Metrics: Avg WT=33.00, Avg TT=66.00
-[18:20:00] PID 1 released resources.
-[18:20:00] Memory freed for PID 1 (50 MB)
-[18:20:00] PID 2 released resources.
-[18:20:00] Memory freed for PID 2 (54 MB)
-[18:20:00] PID 3 released resources.
-[18:20:00] Memory freed for PID 3 (59 MB)
+--- Emergency Response Centre System Log ---
+[19:58:05] Emergency Response Centre started. Subsystems initialized.
+[19:58:44] Memory allocated: 430 MB to PID 1 at addr 0
+[19:58:44] Deadlock Avoidance: PID 1 resource request GRANTED.
+[19:58:44] Simulation process created from user input.
+[19:58:54] Started FCFS Scheduling.
+[19:58:54] Metrics: Avg WT=0.00, Avg TT=32.00
+[19:58:54] PID 1 released resources.
+[19:58:54] Memory freed for PID 1 (430 MB)

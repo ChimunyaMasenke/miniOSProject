@@ -5,6 +5,8 @@
 #include <time.h>
 
 #define LOG_FILE "system_log.txt"
+#define RED "\x1b[31m"
+#define RST "\x1b[0m"
 
 void init_logger();
 void log_event(const char *event);
