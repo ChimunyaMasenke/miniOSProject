@@ -1,3 +1,6 @@
+/*
+ * resource.c - Implementation of resource allocation and safety checks (Banker's Algorithm logic).
+ */
 #include "resource.h"
 #include "logger.h"
 #include "process.h"
@@ -8,6 +11,7 @@ int allocation[MAX_PROCESSES][NUM_RESOURCES]; // Currently allocated resources
 extern PCB process_table[MAX_PROCESSES];
 extern int process_count;
 
+// Seeds the system with the maximum available emergency vehicles
 void init_resources(int max_amb, int max_fire, int max_pol) {
   available[0] = max_amb;
   available[1] = max_fire;
@@ -22,6 +26,7 @@ void init_resources(int max_amb, int max_fire, int max_pol) {
 }
 
 // Check if a state is safe using Banker's Algorithm
+// Evaluates if the system is in a safe state (Deadlock avoidance)
 int is_safe() {
   int work[NUM_RESOURCES];
   int finish[MAX_PROCESSES] = {0};
@@ -61,6 +66,7 @@ int is_safe() {
 }
 
 // Request resources for a process (pid here is the index in process_table)
+// Processes a resource request; blocks the process (WAITING) if resources are unavailable
 int request_resources(int p_index, int req_amb, int req_fire, int req_pol) {
   int request[NUM_RESOURCES] = {req_amb, req_fire, req_pol};
   char log_msg[256];
@@ -97,6 +103,7 @@ int request_resources(int p_index, int req_amb, int req_fire, int req_pol) {
   }
 }
 
+// Frees resources back to the pool and checks if any waiting processes can now be satisfied
 void release_resources(int p_index, int rel_amb, int rel_fire, int rel_pol) {
   int release[NUM_RESOURCES] = {rel_amb, rel_fire, rel_pol};
   char log_msg[128];
@@ -131,6 +138,7 @@ void release_resources(int p_index, int rel_amb, int rel_fire, int rel_pol) {
   }
 }
 
+// Outputs current availability and per-process allocation tables
 void display_resources() {
   printf("\n--- System Resources ---\n");
   printf("Available: Ambulances: %d | Fire Trucks: %d | Police Cars: %d\n",

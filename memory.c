@@ -1,8 +1,12 @@
+/*
+ * memory.c - Implementation of the First-Fit memory allocation strategy.
+ */
 #include "memory.h"
 #include "logger.h"
 
 MemoryBlock *memory_list = NULL;
 
+// Clears any existing memory structures and creates a single large free block
 void init_memory() {
   if (memory_list != NULL) {
     // Free existing list if re-initializing
@@ -28,6 +32,7 @@ void init_memory() {
 }
 
 // First-Fit Allocation
+// Searches the list for a free block that can hold the requested size, splitting if necessary
 int allocate_memory(int pid, int size) {
   MemoryBlock *current = memory_list;
   char log_msg[128];
@@ -67,6 +72,7 @@ int allocate_memory(int pid, int size) {
   return 0; // Failed
 }
 
+// Combines adjacent free memory blocks to prevent fragmentation
 void merge_free_blocks() {
   MemoryBlock *current = memory_list;
   while (current != NULL && current->next != NULL) {
@@ -81,6 +87,7 @@ void merge_free_blocks() {
   }
 }
 
+// Releases memory held by a process and triggers a merge of free blocks
 void free_memory(int pid) {
   MemoryBlock *current = memory_list;
   char log_msg[128];
@@ -98,6 +105,7 @@ void free_memory(int pid) {
   }
 }
 
+// Prints the status of each memory partition
 void display_memory_status() {
   printf("\n--- Memory Status (Total: %d MB) ---\n", TOTAL_MEMORY);
   printf("Status\tSize\tAddr\tPID\n");

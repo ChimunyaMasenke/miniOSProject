@@ -1,3 +1,6 @@
+/*
+ * scheduler.c - Implements FCFS and Priority scheduling with simulated delays.
+ */
 #include "scheduler.h"
 #include "process.h"
 #include "logger.h"
@@ -19,6 +22,7 @@ void simulate_delay() {
 }
 
 // Helper to calculate turnaround and waiting times
+// Calculates and displays average performance data for completed tasks
 void calculate_metrics() {
     float total_wait = 0, total_turnaround = 0;
     int completed_count = 0;
@@ -45,6 +49,7 @@ void calculate_metrics() {
 }
 
 // First Come First Serve (FCFS) Scheduling
+// Schedules processes in the order they were created (First-Come, First-Served)
 void schedule_fcfs() {
     printf("\nRunning FCFS Scheduling...\n");
     log_event("Started FCFS Scheduling.");
@@ -76,6 +81,7 @@ void schedule_fcfs() {
 }
 
 // Non-Preemptive Priority Scheduling (Lower number = Higher Priority)
+// Schedules processes based on priority (lower number = higher priority)
 void schedule_priority() {
     printf("\nRunning Priority Scheduling...\n");
     log_event("Started Priority Scheduling.");

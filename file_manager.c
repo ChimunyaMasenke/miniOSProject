@@ -1,3 +1,6 @@
+/*
+ * file_manager.c - Implementation of the simulated flat file system logic.
+ */
 #include "file_manager.h"
 #include "logger.h"
 #include <stdio.h>
@@ -6,6 +9,7 @@
 File file_system[MAX_FILES];
 int current_disk_usage = 0;
 
+// Marks all file slots as inactive and resets disk usage
 void init_filesystem() {
   for (int i = 0; i < MAX_FILES; i++) {
     file_system[i].is_active = 0;
@@ -16,6 +20,7 @@ void init_filesystem() {
   log_event("File system initialized (Capacity: 10240 MB).");
 }
 
+// Creates a file entry if there is a slot available and enough disk space
 int create_file(const char *name, int size) {
   if (size <= 0)
     return -4;
@@ -51,6 +56,7 @@ int create_file(const char *name, int size) {
   return -3;
 }
 
+// Finds and removes a file entry by name, freeing its simulated disk space
 int delete_file(const char *name) {
   for (int i = 0; i < MAX_FILES; i++) {
     if (file_system[i].is_active && strcmp(file_system[i].name, name) == 0) {
@@ -67,6 +73,7 @@ int delete_file(const char *name) {
   return -1;
 }
 
+// Prints a directory listing and overall disk capacity status
 void list_files() {
   printf("\n--- File System Directory ---\n");
   printf("%-20s | %-10s\n", "File Name", "Size (MB)");

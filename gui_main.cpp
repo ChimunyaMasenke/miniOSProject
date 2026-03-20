@@ -1,3 +1,6 @@
+/*
+ * gui_main.cpp - Graphical User Interface (GUI) for the OS simulation using FLTK.
+ */
 #include <FL/Fl.H>
 #include <FL/Fl_Double_Window.H>
 #include <FL/Fl_Button.H>
@@ -21,6 +24,7 @@ Fl_Box *memory_status_box;
 Fl_Box *resource_status_box;
 Fl_Box *file_status_box;
 
+// Refreshes all UI components with the latest system state (processes, resources, logs)
 void update_ui() {
     process_browser->clear();
     process_browser->add("PID\tPri\tBurst\tRem\tWait\tTurn\tMem\tAmb\tFire\tPol\tState");
@@ -66,6 +70,7 @@ void update_ui() {
     }
 }
 
+// Callback for the "Create Task" button; prompts user for process parameters
 void cb_create_task(Fl_Widget*, void*) {
     const char* val = fl_input("Enter priority (1=Highest, 5=Lowest):", "3");
     if (!val) return;
@@ -112,6 +117,7 @@ void cb_create_task(Fl_Widget*, void*) {
     update_ui();
 }
 
+// Common cleanup logic for freeing resources and memory after scheduler execution
 void run_scheduler_cleanup() {
     for (int i = 0; i < process_count; i++) {
         if (process_table[i].state == TERMINATED && process_table[i].burst_time > 0) {
@@ -183,6 +189,7 @@ void cb_manage_files(Fl_Widget*, void*) {
     update_ui();
 }
 
+// Callback invoked by the scheduler simulation to update the GUI in real-time
 void gui_state_change_cb() {
     update_ui();
     Fl::check(); // redraw and process events

@@ -1,3 +1,6 @@
+/*
+ * memory.h - Dynamic memory allocation simulation (First-Fit).
+ */
 #ifndef MEMORY_H
 #define MEMORY_H
 
@@ -10,6 +13,7 @@ extern "C" {
 
 #define TOTAL_MEMORY 1024 // e.g., 1024 MB
 
+// Linked list node for tracking memory partitions
 typedef struct MemoryBlock {
   int start_address;
   int size;
@@ -18,10 +22,10 @@ typedef struct MemoryBlock {
   struct MemoryBlock *next;
 } MemoryBlock;
 
-void init_memory();
-int allocate_memory(int pid, int size);
-void free_memory(int pid);
-void display_memory_status();
+void init_memory(); // Sets up initial free memory pool
+int allocate_memory(int pid, int size); // Finds and splits a block for a process
+void free_memory(int pid); // Releases memory for a process and merges free blocks
+void display_memory_status(); // Shows current memory layout and free space
 
 #ifdef __cplusplus
 }

@@ -1,3 +1,6 @@
+/*
+ * scheduler.h - Interface for process scheduling algorithms.
+ */
 #ifndef SCHEDULER_H
 #define SCHEDULER_H
 

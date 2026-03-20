@@ -1,3 +1,6 @@
+/*
+ * main.c - Command Line Interface (CLI) for the Emergency Response Centre OS.
+ */
 #include "file_manager.h"
 #include "logger.h"
 #include "memory.h"
@@ -6,12 +9,14 @@
 #include "scheduler.h"
 #include <stdio.h>
 
+// Helper to clear the standard input buffer to prevent looping on invalid input
 void clear_input_buffer() {
   int c;
   while ((c = getchar()) != '\n' && c != EOF) {
   }
 }
 
+// Sub-menu for selecting and running scheduling algorithms
 void handle_scheduler() {
   int tasks_available = 0;
   for (int i = 0; i < process_count; i++) {
@@ -64,6 +69,7 @@ void handle_scheduler() {
   }
 }
 
+// Main entry point for the CLI; initializes subsystems and runs the menu loop
 int main() {
   printf("--- OS Boot Sequence Initiated ---\n");
 

@@ -1,3 +1,6 @@
+/* 
+ * process.h - Defines the Process Control Block (PCB) and states for the OS simulation.
+ */
 #ifndef PROCESS_H
 #define PROCESS_H
 
@@ -9,8 +12,10 @@ extern "C" {
 
 #define MAX_PROCESSES 100
 
+// Process states representing the lifecycle of an emergency task
 typedef enum { NEW, READY, RUNNING, WAITING, TERMINATED } ProcessState;
 
+// Process Control Block (PCB) stores metadata and resource requirements for each task
 typedef struct {
   int id;
   int priority;   // 1 (High) to 5 (Low) for emergency level
@@ -30,12 +35,12 @@ extern PCB process_table[MAX_PROCESSES];
 extern int process_count;
 
 // Function prototypes
-void init_process_table();
+void init_process_table(); // Resets the process table and PID counter
 int create_process(int priority, int burst_time, int memory_req, int amb_req,
-                   int fire_req, int pol_req);
-void display_process_table();
-void terminate_process(int pid);
-void suspend_process(int pid);
+                   int fire_req, int pol_req); // Adds a new task to the system
+void display_process_table(); // Prints current status of all processes
+void terminate_process(int pid); // Forces a process state to TERMINATED
+void suspend_process(int pid);   // Forces a process state to WAITING (suspended)
 
 #ifdef __cplusplus
 }
