@@ -1,0 +1,15 @@
+# Object files
+*.o
+
+# Compiled executables
+emergency_response_centre
+minios_gui
+
+# macOS specific files
+.DS_Store
+
+# IDE / Editor configuration
+.vscode/
+
+# Runtime generated files
+system_log.txt

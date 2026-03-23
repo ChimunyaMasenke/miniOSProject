@@ -3,7 +3,9 @@
     {
       "name": "macos-clang-x64",
       "includePath": [
-        "${workspaceFolder}/**"
+        "${workspaceFolder}/**",
+        "/opt/homebrew/include",
+        "/usr/local/include"
       ],
       "compilerPath": "/usr/bin/clang",
       "cStandard": "${default}",

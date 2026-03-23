@@ -1,15 +1,19 @@
-#include <stdio.h>
+/*
+ * process.c - Implementation of process lifecycle management.
+ */
 #include "process.h"
 
 PCB process_table[MAX_PROCESSES];
 int process_count = 0;
 int next_pid = 1;
 
+// Initializes or resets the global process tracking variables
 void init_process_table() {
     process_count = 0;
     next_pid = 1;
 }
 
+// Creates a new PCB, assigns a PID, and adds it to the process table
 int create_process(int priority, int burst_time, int memory_req, int amb_req, int fire_req, int pol_req) {
     if (process_count >= MAX_PROCESSES) {
         printf("Error: Maximum number of processes reached.\n");
@@ -33,6 +37,7 @@ int create_process(int priority, int burst_time, int memory_req, int amb_req, in
     return new_process.id;
 }
 
+// Outputs a formatted table of all active and terminated processes
 void display_process_table() {
     printf("\n--- Process Table ---\n");
     printf("PID\tPri\tBurst\tRem\tWait\tTurn\tMem\tAmb\tFire\tPol\tState\n");
@@ -55,6 +60,7 @@ void display_process_table() {
     }
 }
 
+// Marks a specific PID as TERMINATED
 void terminate_process(int pid) {
     for (int i = 0; i < process_count; i++) {
         if (process_table[i].id == pid) {
@@ -65,6 +71,7 @@ void terminate_process(int pid) {
     printf("Error: Process %d not found to terminate.\n", pid);
 }
 
+// Marks a specific PID as WAITING (suspended)
 void suspend_process(int pid) {
     for (int i = 0; i < process_count; i++) {
         if (process_table[i].id == pid) {
