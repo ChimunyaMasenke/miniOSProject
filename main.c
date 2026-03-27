@@ -274,6 +274,7 @@ int main() {
       break;
     }
     case 0:
+      dbzSpinnerLoading();
       printf("--- Emergency Response Centre Shutdown ---\n");
       return 0;
     default:

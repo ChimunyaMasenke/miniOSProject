@@ -2,7 +2,7 @@
 
 CC = gcc
 CFLAGS = -Wall -Wextra -g
-OBJ = main.o process.o scheduler.o memory.o resource.o logger.o file_manager.o
+OBJ = main.o process.o scheduler.o memory.o resource.o logger.o file_manager.o uiComp.o
 EXEC = os
 
 CXX = g++
