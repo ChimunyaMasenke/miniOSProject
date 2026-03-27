@@ -15,11 +15,14 @@ extern "C" {
 #define RED "\x1b[31m"
 #define RST "\x1b[0m"
 #define GRN "\x1b[32m"
+#define C "\033[1;36m"
+#define Y "\033[1;33m"
 
 void init_logger(); // Initializes the log file with a header
 void log_event(const char *event); // Appends a timestamped event to the log file
 void display_logs(); // Prints the contents of the log file to the console
 void clear_logs(); // Resets the log file
+void dbzSpinnerLoading();
 
 #ifdef __cplusplus
 }
