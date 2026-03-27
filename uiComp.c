@@ -17,7 +17,7 @@ void dbzSpinnerLoading() {
   for (int i = 0; i < frames; i++) {
     printf("\r" Y "%s" RST, charging[i]);
     fflush(stdout); // Force update the console
-    usleep(421337); // Wait for 421337 microseconds (0.421337 seconds)
+    usleep(111337); // Wait for 421337 microseconds (0.421337 seconds)
   }
   printf(C"\n✅ EXIT ✅\n"RST);
   exit(EXIT_SUCCESS);
